@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="gate">
+    <static>true</static>
+    <pose>2.0 0.0 2.0 0 0 0</pose>
+
+    <link name="gate_link">
+
+      <!-- Thanh trên -->
+      <visual name="top">
+        <pose>0 0 1.0 0 0 0</pose>
+        <geometry><box><size>0.1 2.0 0.1</size></box></geometry>
+        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+      </visual>
+
+      <!-- Thanh dưới -->
+      <visual name="bottom">
+        <pose>0 0 -1.0 0 0 0</pose>
+        <geometry><box><size>0.1 2.0 0.1</size></box></geometry>
+        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+      </visual>
+
+      <!-- Thanh trái -->
+      <visual name="left">
+        <pose>0 -1.0 0 0 0 0</pose>
+        <geometry><box><size>0.1 0.1 2.0</size></box></geometry>
+        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+      </visual>
+
+      <!-- Thanh phải -->
+      <visual name="right">
+        <pose>0 1.0 0 0 0 0</pose>
+        <geometry><box><size>0.1 0.1 2.0</size></box></geometry>
+        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>
