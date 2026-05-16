@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="ground_overlay">
+    <static>true</static>
+
+    <!-- Slab mỏng phủ lên ground mặc định của PX4 (đặt cao hơn 5mm để
+         không bị z-fighting với plane gốc). Màu xám đá tối. -->
+
+    <link name="ground_link">
+      <visual name="ground_main">
+        <pose>0 80 0.0025 0 0 0</pose>
+        <geometry>
+          <box><size>3000 1000 0.005</size></box>
+        </geometry>
+        <material>
+          <ambient>0.10 0.09 0.08 1</ambient>
+          <diffuse>0.18 0.16 0.14 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+
+      <!-- Vài mảng đá to rải rác cho có texture -->
+      <visual name="patch_1">
+        <pose>20 -15 0.011 0 0 0.4</pose>
+        <geometry>
+          <box><size>14 9 0.005</size></box>
+        </geometry>
+        <material>
+          <ambient>0.14 0.12 0.10 1</ambient>
+          <diffuse>0.24 0.21 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="patch_2">
+        <pose>80 18 0.011 0 0 -0.6</pose>
+        <geometry>
+          <box><size>20 12 0.005</size></box>
+        </geometry>
+        <material>
+          <ambient>0.13 0.11 0.10 1</ambient>
+          <diffuse>0.22 0.20 0.17 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="patch_3">
+        <pose>160 -22 0.011 0 0 0.2</pose>
+        <geometry>
+          <box><size>18 14 0.005</size></box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.10 0.09 1</ambient>
+          <diffuse>0.21 0.18 0.15 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="patch_4">
+        <pose>240 16 0.011 0 0 -0.3</pose>
+        <geometry>
+          <box><size>22 10 0.005</size></box>
+        </geometry>
+        <material>
+          <ambient>0.13 0.12 0.10 1</ambient>
+          <diffuse>0.22 0.19 0.16 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="patch_5">
+        <pose>300 -8 0.011 0 0 0.5</pose>
+        <geometry>
+          <box><size>16 11 0.005</size></box>
+        </geometry>
+        <material>
+          <ambient>0.14 0.12 0.11 1</ambient>
+          <diffuse>0.24 0.21 0.19 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

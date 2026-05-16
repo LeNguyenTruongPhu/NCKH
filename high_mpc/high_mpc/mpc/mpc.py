@@ -247,12 +247,14 @@ class MPC(object):
             "print_time": False
         }
         
-        # self.solver = ca.nlpsol("solver", "ipopt", nlp_dict, ipopt_options)
-        # # jit (just-in-time compilation)
-        # print("Generating shared library........")
-        # cname = self.solver.generate_dependencies("mpc_v1.c")  
-        # system('gcc -fPIC -shared -O3 ' + cname + ' -o ' + self.so_path) # -O3
-        
+        import os as _os
+        _need_rebuild = _os.environ.get("HIGH_MPC_REBUILD", "0") == "1" or not _os.path.exists(self.so_path)
+        if _need_rebuild:
+            self.solver = ca.nlpsol("solver", "ipopt", nlp_dict, ipopt_options)
+            print("Generating shared library........")
+            cname = self.solver.generate_dependencies("mpc_v1.c")
+            system('gcc -fPIC -shared -O3 ' + cname + ' -o ' + self.so_path)
+
         # # reload compiled mpc
         print(self.so_path)
         self.solver = ca.nlpsol("solver", "ipopt", self.so_path, ipopt_options)

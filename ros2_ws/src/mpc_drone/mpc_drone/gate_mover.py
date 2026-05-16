@@ -8,6 +8,11 @@ class GateMover(Node):
     def __init__(self):
         super().__init__('gate_mover')
 
+        self.declare_parameter('world_name', 'default')
+        self.declare_parameter('entity_name', 'gate')
+        self.world_name = self.get_parameter('world_name').value
+        self.entity_name = self.get_parameter('entity_name').value
+
         self.sub = self.create_subscription(
             PoseStamped,
             '/gate_pose',
@@ -15,7 +20,9 @@ class GateMover(Node):
             10
         )
 
-        self.get_logger().info("Gate Mover started! Listening to /gate_pose...")
+        self.get_logger().info(
+            f"Gate Mover started! Listening to /gate_pose (world='{self.world_name}', entity='{self.entity_name}')."
+        )
 
     def gate_pose_callback(self, msg):
         x = msg.pose.position.x
@@ -27,7 +34,7 @@ class GateMover(Node):
         qz = msg.pose.orientation.z
 
         req = (
-            f'name: "gate" '
+            f'name: "{self.entity_name}" '
             f'position: {{x: {x:.3f} y: {y:.3f} z: {z:.3f}}} '
             f'orientation: {{w: {qw:.3f} x: {qx:.3f} y: {qy:.3f} z: {qz:.3f}}}'
         )
@@ -35,7 +42,7 @@ class GateMover(Node):
         subprocess.Popen(
             [
                 'gz', 'service',
-                '-s', '/world/default/set_pose',
+                '-s', f'/world/{self.world_name}/set_pose',
                 '--reqtype', 'gz.msgs.Pose',
                 '--reptype', 'gz.msgs.Boolean',
                 '--timeout', '100',

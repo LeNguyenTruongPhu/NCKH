@@ -1,15 +1,22 @@
 from launch import LaunchDescription
 from launch.actions import ExecuteProcess, TimerAction
 from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
+import os
 
 def generate_launch_description():
-    model_path = "/home/dinhhung/Videos/mo_phong/ros2_ws/src/mpc_drone/models/quadrotor/model.sdf"
+    model_path = os.path.join(
+        get_package_share_directory('mpc_drone'),
+        'models',
+        'quadrotor',
+        'model.sdf',
+    )
 
     return LaunchDescription([
 
         # 1. Khởi động Gazebo
         ExecuteProcess(
-            cmd=['gz', 'sim', '-r', 'empty.sdf'],
+            cmd=['gz', 'sim', '--force-version', '8', '-r', 'empty.sdf'],
             output='screen'
         ),
 
@@ -17,7 +24,7 @@ def generate_launch_description():
         TimerAction(period=3.0, actions=[
             ExecuteProcess(
                 cmd=[
-                    'gz', 'service', '-s', '/world/empty/create',
+                    'gz', 'service', '--force-version', '8', '-s', '/world/empty/create',
                     '--reqtype', 'gz.msgs.EntityFactory',
                     '--reptype', 'gz.msgs.Boolean',
                     '--timeout', '5000',

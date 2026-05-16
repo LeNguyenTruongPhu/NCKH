@@ -1,5 +1,4 @@
-import sys
-sys.path.append("/home/dinhhung/Videos/mo_phong/high_mpc")
+from mpc_drone.high_mpc_locator import ensure_high_mpc_on_path, mpc_v1_so_path
 
 import numpy as np
 import rclpy
@@ -8,7 +7,8 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy, DurabilityPo
 
 from px4_msgs.msg import VehicleOdometry, OffboardControlMode, VehicleCommand, TrajectorySetpoint
 
-from high_mpc.mpc.mpc import MPC
+high_mpc_root = ensure_high_mpc_on_path()
+from high_mpc.mpc.mpc import MPC  # noqa: E402
 
 
 class MPCNodePX4(Node):
@@ -18,7 +18,7 @@ class MPCNodePX4(Node):
         plan_T = 2.0
         plan_dt = 0.1
         self._N = int(plan_T / plan_dt)
-        so_path = "/home/dinhhung/Videos/mo_phong/high_mpc/high_mpc/mpc/saved/mpc_v1.so"
+        so_path = mpc_v1_so_path(high_mpc_root)
         self.mpc = MPC(T=plan_T, dt=plan_dt, so_path=so_path)
 
         qos = QoSProfile(

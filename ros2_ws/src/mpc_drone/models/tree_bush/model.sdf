@@ -1,0 +1,76 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="tree_bush">
+    <static>true</static>
+
+    <!-- Bụi cây nhỏ: 6 sphere xanh chồng lệch nhau, không có thân rõ -->
+
+    <link name="bush_link">
+      <visual name="b_main">
+        <pose>0 0 0.55 0 0 0</pose>
+        <geometry><sphere><radius>0.75</radius></sphere></geometry>
+        <material>
+          <ambient>0.08 0.32 0.12 1</ambient>
+          <diffuse>0.18 0.54 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="b_l">
+        <pose>-0.55 0.20 0.45 0 0 0</pose>
+        <geometry><sphere><radius>0.55</radius></sphere></geometry>
+        <material>
+          <ambient>0.10 0.34 0.14 1</ambient>
+          <diffuse>0.20 0.56 0.24 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="b_r">
+        <pose>0.50 -0.15 0.50 0 0 0</pose>
+        <geometry><sphere><radius>0.60</radius></sphere></geometry>
+        <material>
+          <ambient>0.07 0.30 0.12 1</ambient>
+          <diffuse>0.16 0.50 0.20 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="b_f">
+        <pose>0.20 0.50 0.40 0 0 0</pose>
+        <geometry><sphere><radius>0.45</radius></sphere></geometry>
+        <material>
+          <ambient>0.10 0.36 0.14 1</ambient>
+          <diffuse>0.22 0.58 0.24 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="b_back">
+        <pose>-0.10 -0.55 0.42 0 0 0</pose>
+        <geometry><sphere><radius>0.50</radius></sphere></geometry>
+        <material>
+          <ambient>0.08 0.32 0.12 1</ambient>
+          <diffuse>0.18 0.54 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="b_top">
+        <pose>0.05 0.05 1.05 0 0 0</pose>
+        <geometry><sphere><radius>0.45</radius></sphere></geometry>
+        <material>
+          <ambient>0.12 0.40 0.16 1</ambient>
+          <diffuse>0.26 0.62 0.28 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Cành nhỏ ló ra -->
+      <visual name="twig_1">
+        <pose>0.30 0.35 0.30 0 0.6 0.4</pose>
+        <geometry>
+          <cylinder><radius>0.03</radius><length>0.30</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.20 0.14 0.08 1</ambient>
+          <diffuse>0.34 0.22 0.14 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

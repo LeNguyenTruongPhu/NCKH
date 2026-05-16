@@ -1,11 +1,12 @@
-import sys
-sys.path.append("/home/dinhhung/Videos/mo_phong/high_mpc")
+from mpc_drone.high_mpc_locator import ensure_high_mpc_on_path
 
 import numpy as np
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import PoseStamped
-from high_mpc.simulation.pendulum_v0 import Pendulum_v0
+
+ensure_high_mpc_on_path()
+from high_mpc.simulation.pendulum_v0 import Pendulum_v0  # noqa: E402
 
 
 class GatePublisher(Node):

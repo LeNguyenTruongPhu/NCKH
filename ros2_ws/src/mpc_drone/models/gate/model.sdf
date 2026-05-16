@@ -2,36 +2,90 @@
 <sdf version="1.8">
   <model name="gate">
     <static>true</static>
-    <pose>2.0 0.0 2.0 0 0 0</pose>
+
+    <!-- Bar dày 0.2 (cạnh vuông), outer 2.4×2.4m, inner hole 2.0×2.0m.
+         Hole hướng theo trục Y (drone bay dọc gz +Y NED north). -->
 
     <link name="gate_link">
 
-      <!-- Thanh trên -->
+      <!-- Thanh trên (ngang theo X) -->
       <visual name="top">
-        <pose>0 0 1.0 0 0 0</pose>
-        <geometry><box><size>0.1 2.0 0.1</size></box></geometry>
-        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+        <pose>0 0 1.1 0 0 0</pose>
+        <geometry><box><size>2.4 0.2 0.2</size></box></geometry>
+        <material>
+          <ambient>0.08 0.10 0.55 1</ambient>
+          <diffuse>0.12 0.20 0.78 1</diffuse>
+        </material>
       </visual>
 
-      <!-- Thanh dưới -->
+      <!-- Plate TLS trên thanh trên (mặt trước hướng +Y, drone bay từ -Y vào thấy) -->
+      <visual name="top_tls_front">
+        <pose>0 0.105 1.1 0 0 0</pose>
+        <geometry><box><size>1.0 0.005 0.16</size></box></geometry>
+        <material>
+          <pbr><metal><albedo_map>__TLS_TEXTURE__</albedo_map></metal></pbr>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="top_tls_back">
+        <pose>0 -0.105 1.1 0 0 3.14159</pose>
+        <geometry><box><size>1.0 0.005 0.16</size></box></geometry>
+        <material>
+          <pbr><metal><albedo_map>__TLS_TEXTURE__</albedo_map></metal></pbr>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Thanh dưới (ngang theo X) -->
       <visual name="bottom">
-        <pose>0 0 -1.0 0 0 0</pose>
-        <geometry><box><size>0.1 2.0 0.1</size></box></geometry>
-        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+        <pose>0 0 -1.1 0 0 0</pose>
+        <geometry><box><size>2.4 0.2 0.2</size></box></geometry>
+        <material>
+          <ambient>0.08 0.10 0.55 1</ambient>
+          <diffuse>0.12 0.20 0.78 1</diffuse>
+        </material>
       </visual>
 
-      <!-- Thanh trái -->
-      <visual name="left">
-        <pose>0 -1.0 0 0 0 0</pose>
-        <geometry><box><size>0.1 0.1 2.0</size></box></geometry>
-        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+      <!-- Plate TLS trên thanh dưới -->
+      <visual name="bot_tls_front">
+        <pose>0 0.105 -1.1 0 0 0</pose>
+        <geometry><box><size>1.0 0.005 0.16</size></box></geometry>
+        <material>
+          <pbr><metal><albedo_map>__TLS_TEXTURE__</albedo_map></metal></pbr>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="bot_tls_back">
+        <pose>0 -0.105 -1.1 0 0 3.14159</pose>
+        <geometry><box><size>1.0 0.005 0.16</size></box></geometry>
+        <material>
+          <pbr><metal><albedo_map>__TLS_TEXTURE__</albedo_map></metal></pbr>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+        </material>
       </visual>
 
-      <!-- Thanh phải -->
-      <visual name="right">
-        <pose>0 1.0 0 0 0 0</pose>
-        <geometry><box><size>0.1 0.1 2.0</size></box></geometry>
-        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material>
+      <!-- Cột âm-X (đứng) -->
+      <visual name="x_neg">
+        <pose>-1.1 0 0 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 2.4</size></box></geometry>
+        <material>
+          <ambient>0.08 0.10 0.55 1</ambient>
+          <diffuse>0.12 0.20 0.78 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Cột dương-X (đứng) -->
+      <visual name="x_pos">
+        <pose>1.1 0 0 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 2.4</size></box></geometry>
+        <material>
+          <ambient>0.08 0.10 0.55 1</ambient>
+          <diffuse>0.12 0.20 0.78 1</diffuse>
+        </material>
       </visual>
 
     </link>

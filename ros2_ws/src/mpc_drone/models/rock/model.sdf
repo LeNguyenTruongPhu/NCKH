@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="rock">
+    <static>true</static>
+    <link name="rock_link">
+      <visual name="r1">
+        <pose>0 0 0.3 0 0 0</pose>
+        <geometry>
+          <sphere><radius>0.45</radius></sphere>
+        </geometry>
+        <material>
+          <ambient>0.40 0.40 0.42 1</ambient>
+          <diffuse>0.55 0.55 0.58 1</diffuse>
+        </material>
+      </visual>
+      <visual name="r2">
+        <pose>0.4 0.1 0.15 0 0 0</pose>
+        <geometry>
+          <sphere><radius>0.25</radius></sphere>
+        </geometry>
+        <material>
+          <ambient>0.38 0.36 0.34 1</ambient>
+          <diffuse>0.52 0.50 0.48 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

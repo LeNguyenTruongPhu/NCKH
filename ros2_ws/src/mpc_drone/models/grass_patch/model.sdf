@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="grass_patch">
+    <static>true</static>
+    <link name="grass_link">
+      <visual name="g1">
+        <pose>0 0 0.18 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.35</radius><length>0.36</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.16 0.40 0.14 1</ambient>
+          <diffuse>0.26 0.62 0.22 1</diffuse>
+        </material>
+      </visual>
+      <visual name="g2">
+        <pose>0.25 0.15 0.10 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.20</radius><length>0.20</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.18 0.42 0.16 1</ambient>
+          <diffuse>0.30 0.66 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

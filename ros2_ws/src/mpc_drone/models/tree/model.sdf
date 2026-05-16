@@ -1,0 +1,134 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="tree">
+    <static>true</static>
+
+    <!-- Cây cổ thụ: thân + 3 cành xiên + 7 cụm tán sphere xếp lệch nhau -->
+
+    <link name="tree_link">
+      <!-- Thân chính -->
+      <visual name="trunk">
+        <pose>0 0 1.3 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.22</radius><length>2.6</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.18 0.10 0.05 1</ambient>
+          <diffuse>0.34 0.20 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Gốc bè ra (capsule loe) -->
+      <visual name="trunk_base">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.32</radius><length>0.30</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.16 0.09 0.04 1</ambient>
+          <diffuse>0.30 0.18 0.10 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Cành xiên 1 -->
+      <visual name="branch_1">
+        <pose>0.30 0.05 2.4 0 0.7 0</pose>
+        <geometry>
+          <cylinder><radius>0.07</radius><length>0.85</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.18 0.10 0.06 1</ambient>
+          <diffuse>0.32 0.20 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Cành xiên 2 -->
+      <visual name="branch_2">
+        <pose>-0.25 0.20 2.5 0 -0.6 0.8</pose>
+        <geometry>
+          <cylinder><radius>0.06</radius><length>0.75</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.18 0.10 0.06 1</ambient>
+          <diffuse>0.32 0.20 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Cành xiên 3 -->
+      <visual name="branch_3">
+        <pose>0.05 -0.30 2.6 0.65 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.06</radius><length>0.70</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.18 0.10 0.06 1</ambient>
+          <diffuse>0.32 0.20 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Tán: 7 sphere chồng lệch nhau, màu xanh khác nhau -->
+      <visual name="foliage_main">
+        <pose>0 0 3.4 0 0 0</pose>
+        <geometry><sphere><radius>1.45</radius></sphere></geometry>
+        <material>
+          <ambient>0.08 0.30 0.10 1</ambient>
+          <diffuse>0.16 0.50 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="foliage_l">
+        <pose>-0.85 0.20 3.2 0 0 0</pose>
+        <geometry><sphere><radius>0.95</radius></sphere></geometry>
+        <material>
+          <ambient>0.10 0.34 0.12 1</ambient>
+          <diffuse>0.20 0.55 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="foliage_r">
+        <pose>0.95 -0.10 3.3 0 0 0</pose>
+        <geometry><sphere><radius>1.00</radius></sphere></geometry>
+        <material>
+          <ambient>0.08 0.32 0.12 1</ambient>
+          <diffuse>0.18 0.52 0.20 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="foliage_f">
+        <pose>0.30 0.95 3.5 0 0 0</pose>
+        <geometry><sphere><radius>0.90</radius></sphere></geometry>
+        <material>
+          <ambient>0.06 0.28 0.08 1</ambient>
+          <diffuse>0.14 0.46 0.16 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="foliage_b">
+        <pose>-0.20 -0.90 3.4 0 0 0</pose>
+        <geometry><sphere><radius>0.85</radius></sphere></geometry>
+        <material>
+          <ambient>0.10 0.36 0.14 1</ambient>
+          <diffuse>0.22 0.58 0.24 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="foliage_top1">
+        <pose>0.10 0.10 4.1 0 0 0</pose>
+        <geometry><sphere><radius>0.80</radius></sphere></geometry>
+        <material>
+          <ambient>0.08 0.32 0.10 1</ambient>
+          <diffuse>0.18 0.54 0.20 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="foliage_top2">
+        <pose>-0.30 -0.20 4.5 0 0 0</pose>
+        <geometry><sphere><radius>0.55</radius></sphere></geometry>
+        <material>
+          <ambient>0.10 0.36 0.14 1</ambient>
+          <diffuse>0.22 0.60 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
